@@ -1,0 +1,33 @@
+
+from __future__ import annotations
+from typing import Any, Mapping, Sequence
+
+def acceptance_rate_014(accepted: int, total: int) -> float:
+    return accepted / total if total else 0.0
+
+def avg_score_014(scores: Sequence[int]) -> float:
+    return sum(scores) / len(scores) if scores else 0.0
+
+def percentile_014(values: Sequence[float], p: float) -> float:
+    if not values:
+        return 0.0
+    data = sorted(values)
+    k = int(round((p / 100.0) * (len(data) - 1)))
+    return float(data[max(0, min(k, len(data) - 1))])
+
+def throughput_014(count: int, seconds: float) -> float:
+    return count / seconds if seconds > 0 else 0.0
+
+def error_rate_014(errors: int, total: int) -> float:
+    return errors / total if total else 0.0
+
+def summarize_batch_014(results: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    scores = [int(r.get("score", 0)) for r in results]
+    accepted = sum(1 for r in results if r.get("accepted"))
+    return {
+        "count": len(results),
+        "acceptance_rate": acceptance_rate_014(accepted, len(results)),
+        "avg_score": avg_score_014(scores),
+        "p50_score": percentile_014([float(s) for s in scores], 50),
+        "p95_score": percentile_014([float(s) for s in scores], 95),
+    }
